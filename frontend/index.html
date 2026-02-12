@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Customer Support Chatbot</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #fff;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #8892b0;
+            font-size: 1.1rem;
+        }
+
+        .chat-container {
+            background: #1e2a4a;
+            border-radius: 20px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .upload-section {
+            background: #243356;
+            padding: 20px;
+            border-bottom: 1px solid #2d3f65;
+        }
+
+        .upload-section h3 {
+            color: #64ffda;
+            margin-bottom: 15px;
+            font-size: 1rem;
+        }
+
+        .upload-form {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .file-input-wrapper {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a2e;
+            border: 2px dashed #3d5a80;
+            border-radius: 10px;
+            color: #ccd6f6;
+            cursor: pointer;
+        }
+
+        .file-input-wrapper input[type="file"]:hover {
+            border-color: #64ffda;
+        }
+
+        .upload-btn {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #64ffda 0%, #48c9b0 100%);
+            border: none;
+            border-radius: 10px;
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.3);
+        }
+
+        .upload-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-message {
+            margin-top: 15px;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            display: none;
+        }
+
+        .status-message.success {
+            display: block;
+            background: rgba(100, 255, 218, 0.1);
+            color: #64ffda;
+            border: 1px solid #64ffda;
+        }
+
+        .status-message.error {
+            display: block;
+            background: rgba(255, 107, 107, 0.1);
+            color: #ff6b6b;
+            border: 1px solid #ff6b6b;
+        }
+
+        .chat-messages {
+            height: 400px;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .message.user {
+            flex-direction: row-reverse;
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .message.user .avatar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .message.bot .avatar {
+            background: linear-gradient(135deg, #64ffda 0%, #48c9b0 100%);
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 20px;
+            border-radius: 20px;
+            line-height: 1.5;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border-bottom-right-radius: 5px;
+        }
+
+        .message.bot .message-content {
+            background: #243356;
+            color: #ccd6f6;
+            border-bottom-left-radius: 5px;
+        }
+
+        .sources {
+            margin-top: 10px;
+            padding-top: 10px;
+            border-top: 1px solid #3d5a80;
+            font-size: 0.85rem;
+            color: #8892b0;
+        }
+
+        .sources summary {
+            cursor: pointer;
+            color: #64ffda;
+        }
+
+        .chat-input-container {
+            padding: 20px;
+            background: #243356;
+            border-top: 1px solid #2d3f65;
+        }
+
+        .chat-input-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 15px 20px;
+            background: #1a1a2e;
+            border: 2px solid #3d5a80;
+            border-radius: 30px;
+            color: #ccd6f6;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .chat-input:focus {
+            border-color: #64ffda;
+        }
+
+        .chat-input::placeholder {
+            color: #5a6a8a;
+        }
+
+        .send-btn {
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #64ffda 0%, #48c9b0 100%);
+            border: none;
+            border-radius: 30px;
+            color: #1a1a2e;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(100, 255, 218, 0.3);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 15px 20px;
+            background: #243356;
+            border-radius: 20px;
+            color: #8892b0;
+            margin-bottom: 20px;
+        }
+
+        .typing-indicator.active {
+            display: inline-block;
+        }
+
+        .typing-indicator span {
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        .welcome-message {
+            text-align: center;
+            padding: 60px 20px;
+            color: #8892b0;
+        }
+
+        .welcome-message h3 {
+            color: #ccd6f6;
+            margin-bottom: 10px;
+        }
+
+        /* Scrollbar styling */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #3d5a80;
+            border-radius: 3px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: #64ffda;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🤖 AI Support Chatbot</h1>
+            <p>Upload your documents and ask questions powered by RAG</p>
+        </div>
+
+        <div class="chat-container">
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h3>📄 Step 1: Upload Your Document (PDF or TXT)</h3>
+                <div class="upload-form">
+                    <div class="file-input-wrapper">
+                        <input type="file" id="fileInput" accept=".pdf,.txt">
+                    </div>
+                    <button class="upload-btn" id="uploadBtn" onclick="uploadDocument()">
+                        Upload & Process
+                    </button>
+                </div>
+                <div class="status-message" id="statusMessage"></div>
+            </div>
+
+            <!-- Chat Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="welcome-message">
+                    <h3>👋 Welcome!</h3>
+                    <p>Upload a document above to get started.<br>Then ask any question about its contents.</p>
+                </div>
+            </div>
+
+            <!-- Chat Input -->
+            <div class="chat-input-container">
+                <form class="chat-input-form" onsubmit="sendMessage(event)">
+                    <input 
+                        type="text" 
+                        class="chat-input" 
+                        id="chatInput" 
+                        placeholder="Ask a question about your document..."
+                        disabled
+                    >
+                    <button type="submit" class="send-btn" id="sendBtn" disabled>
+                        Send
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let isDocumentUploaded = false;
+
+        // Upload document
+        async function uploadDocument() {
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const statusMessage = document.getElementById('statusMessage');
+            
+            if (!fileInput.files[0]) {
+                showStatus('Please select a file first!', 'error');
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('file', fileInput.files[0]);
+
+            uploadBtn.disabled = true;
+            uploadBtn.textContent = 'Processing...';
+            showStatus('Uploading and processing document...', 'success');
+
+            try {
+                const response = await fetch(`${API_URL}/upload`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showStatus(`✅ ${data.message}`, 'success');
+                    isDocumentUploaded = true;
+                    enableChat();
+                    clearWelcomeMessage();
+                    addMessage('bot', `Document "${fileInput.files[0].name}" processed successfully! You can now ask questions about it.`);
+                } else {
+                    showStatus(`❌ Error: ${data.detail}`, 'error');
+                }
+            } catch (error) {
+                showStatus(`❌ Connection error: ${error.message}`, 'error');
+            }
+
+            uploadBtn.disabled = false;
+            uploadBtn.textContent = 'Upload & Process';
+        }
+
+        // Send chat message
+        async function sendMessage(event) {
+            event.preventDefault();
+            
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const question = chatInput.value.trim();
+
+            if (!question) return;
+
+            // Add user message
+            addMessage('user', question);
+            chatInput.value = '';
+            sendBtn.disabled = true;
+
+            // Show typing indicator
+            showTyping(true);
+
+            try {
+                const response = await fetch(`${API_URL}/chat`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ question: question })
+                });
+
+                const data = await response.json();
+                showTyping(false);
+
+                if (response.ok) {
+                    addMessage('bot', data.answer, data.sources);
+                } else {
+                    addMessage('bot', `Error: ${data.detail}`);
+                }
+            } catch (error) {
+                showTyping(false);
+                addMessage('bot', `Connection error: ${error.message}`);
+            }
+
+            sendBtn.disabled = false;
+        }
+
+        // Add message to chat
+        function addMessage(type, text, sources = []) {
+            const chatMessages = document.getElementById('chatMessages');
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            let sourcesHTML = '';
+            if (sources && sources.length > 0) {
+                sourcesHTML = `
+                    <details class="sources">
+                        <summary>📚 View Sources (${sources.length})</summary>
+                        ${sources.map((s, i) => `<p><strong>Source ${i+1}:</strong> ${s.content}</p>`).join('')}
+                    </details>
+                `;
+            }
+
+            messageDiv.innerHTML = `
+                <div class="avatar">${type === 'user' ? '👤' : '🤖'}</div>
+                <div class="message-content">
+                    ${text}
+                    ${sourcesHTML}
+                </div>
+            `;
+
+            chatMessages.appendChild(messageDiv);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Show/hide typing indicator
+        function showTyping(show) {
+            let typingDiv = document.getElementById('typingIndicator');
+            
+            if (show) {
+                if (!typingDiv) {
+                    typingDiv = document.createElement('div');
+                    typingDiv.id = 'typingIndicator';
+                    typingDiv.className = 'message bot';
+                    typingDiv.innerHTML = `
+                        <div class="avatar">🤖</div>
+                        <div class="message-content">
+                            <span>Thinking</span><span>.</span><span>.</span><span>.</span>
+                        </div>
+                    `;
+                    document.getElementById('chatMessages').appendChild(typingDiv);
+                }
+            } else {
+                if (typingDiv) typingDiv.remove();
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type) {
+            const statusMessage = document.getElementById('statusMessage');
+            statusMessage.textContent = message;
+            statusMessage.className = `status-message ${type}`;
+        }
+
+        // Enable chat after document upload
+        function enableChat() {
+            document.getElementById('chatInput').disabled = false;
+            document.getElementById('sendBtn').disabled = false;
+            document.getElementById('chatInput').placeholder = 'Ask a question about your document...';
+        }
+
+        // Clear welcome message
+        function clearWelcomeMessage() {
+            const welcome = document.querySelector('.welcome-message');
+            if (welcome) welcome.remove();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+# Environment variables (API KEY - NEVER PUSH THIS)
+.env
+
+# Virtual environment
+venv/
+.venv/
+
+# ChromaDB database
+chroma_db/
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Uploaded files
+uploads/*
+!uploads/.gitkeep
+
+# Mac files
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

@@ -1,0 +1,44 @@
+
+ACME Tech Solutions - Customer Support FAQ
+
+Company Overview:
+ACME Tech Solutions is a leading software company founded in 2015. We specialize in cloud computing, artificial intelligence, and enterprise software solutions. Our headquarters is located in San Francisco, California.
+
+Products and Services:
+
+1. CloudSync Pro
+CloudSync Pro is our flagship cloud storage solution. It offers 100GB free storage, end-to-end encryption, and seamless sync across all devices. Premium plans start at $9.99/month for 1TB storage.
+
+2. AI Assistant Enterprise
+Our AI-powered virtual assistant for businesses. Features include natural language processing, automated customer support, and integration with popular CRM systems. Pricing starts at $299/month for up to 1000 conversations.
+
+3. DataGuard Security Suite
+Comprehensive cybersecurity solution including firewall, antivirus, and threat detection. Protects against malware, ransomware, and phishing attacks. Available for $49.99/year per device.
+
+Billing and Payments:
+
+Q: What payment methods do you accept?
+A: We accept all major credit cards (Visa, MasterCard, American Express), PayPal, and bank transfers for enterprise customers.
+
+Q: How do I cancel my subscription?
+A: You can cancel anytime from your account settings. Go to Settings > Subscription > Cancel Plan. Refunds are provided within 30 days of purchase.
+
+Q: Do you offer discounts?
+A: Yes! We offer 20% discount for annual subscriptions and 50% discount for educational institutions and non-profits.
+
+Technical Support:
+
+Q: How do I reset my password?
+A: Click "Forgot Password" on the login page. Enter your email address, and we'll send a reset link within 5 minutes.
+
+Q: What are the system requirements for CloudSync Pro?
+A: Windows 10 or later, macOS 10.14 or later, iOS 13+, Android 8+. Minimum 2GB RAM and 500MB free disk space.
+
+Q: How do I contact technical support?
+A: Email: support@acmetech.com, Phone: 1-800-ACME-TECH (available 24/7), Live Chat: Available on our website from 9 AM to 6 PM PST.
+
+Refund Policy:
+We offer a 30-day money-back guarantee on all products. If you're not satisfied, contact our support team for a full refund. Enterprise contracts may have different terms.
+
+Privacy and Security:
+All customer data is encrypted using AES-256 encryption. We are GDPR, CCPA, and SOC 2 compliant. We never sell customer data to third parties.
